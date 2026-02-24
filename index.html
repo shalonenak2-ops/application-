@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan - שותף למעקב אחר התזונה שלך</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="main-nav">
+            <div class="logo">NutriPlan</div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-view="dashboard">לוח בקרה</button>
+                <button class="nav-btn" data-view="diary">יומן אוכל</button>
+                <button class="nav-btn" data-view="planner">מתכנן ארוחות</button>
+                <button class="nav-btn" data-view="profile">פרופיל</button>
+            </div>
+        </nav>
+        <main id="main-content">
+            <section id="dashboard" class="view active">
+                <header class="view-header"><h1>שלום, מוכן לעקוב היום? 👋</h1></header>
+                <div class="status-cards">
+                    <div class="card glass">
+                        <h3>קלוריות שנותרו</h3>
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" id="cals-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="20.35" class="percentage" id="calories-left">0</text>
+                        </svg>
+                    </div>
+                    <div class="card glass">
+                        <h3>מאקרו-נוטריינטים</h3>
+                        <div class="macro-item"><span>חלבונים</span><div class="bar-container"><div class="bar protein" id="bar-protein"></div></div></div>
+                        <div class="macro-item"><span>פחמימות</span><div class="bar-container"><div class="bar carbs" id="bar-carbs"></div></div></div>
+                        <div class="macro-item"><span>שומנים</span><div class="bar-container"><div class="bar fats" id="bar-fats"></div></div></div>
+                    </div>
+                    <div class="card glass">
+                        <h3>מעקב מים 💧</h3>
+                        <div id="water-count">0 כוסות</div>
+                        <button id="add-water" class="btn-primary">+</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="onboarding-modal" class="modal glass active">
+        <div class="modal-content">
+            <h2>ברוכים הבאים! 🥗</h2>
+            <form id="onboarding-form">
+                <input type="number" name="age" placeholder="גיל" required>
+                <input type="number" name="weight" placeholder="משקל (ק"ג)" required>
+                <input type="number" name="height" placeholder="גובה (ס"מ)" required>
+                <select name="gender"><option value="male">זכר</option><option value="female">נקבה</option></select>
+                <select name="activity"><option value="1.2">מעט פעילות</option><option value="1.55">פעיל בינוני</option></select>
+                <select name="goal"><option value="lose">ירידה במשקל</option><option value="gain">עלייה במסה</option></select>
+                <button type="submit" class="btn-primary">בוא נתחיל!</button>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

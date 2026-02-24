@@ -1,0 +1,23 @@
+:root {
+    --primary-color: #4CAF50;
+    --protein-color: #e91e63;
+    --carb-color: #ffc107;
+    --fat-color: #9c27b0;
+    --card-bg: rgba(255, 255, 255, 0.7);
+}
+body { background: linear-gradient(135deg, #e0f2f1 0%, #f1f8e9 100%); direction: rtl; }
+.app-container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+.glass { background: var(--card-bg); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; border: 1px solid white; }
+.main-nav { display: flex; justify-content: space-between; padding: 15px; margin-bottom: 20px; }
+.status-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.circular-chart { max-width: 150px; margin: auto; }
+.circle { fill: none; stroke: var(--primary-color); stroke-width: 2.8; stroke-linecap: round; }
+.circle-bg { fill: none; stroke: #eee; stroke-width: 3.8; }
+.bar-container { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+.bar { height: 100%; width: 0%; transition: width 0.5s; }
+.protein { background: var(--protein-color); }
+.carbs { background: var(--carb-color); }
+.fats { background: var(--fat-color); }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 100; }
+.modal.active { display: flex; }
+.modal-content { background: white; padding: 30px; border-radius: 20px; text-align: right; }
